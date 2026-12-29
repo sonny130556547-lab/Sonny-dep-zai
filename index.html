@@ -18,6 +18,7 @@
             line-height: 1.6;
         }
 
+        /* Khung chứa chung tự động co giãn theo màn hình */
         .container {
             max-width: 1050px;
             margin: 0 auto;
@@ -117,18 +118,14 @@
             color: #4ade80;
             margin-bottom: 8px;
         }
-        .section-subtitle {
-            color: #94a3b8;
-            margin-bottom: 26px;
-            font-size: 15px;
-        }
         .divider {
             width: 50px;
             height: 3px;
             background: linear-gradient(90deg, #38bdf8, #22c55e);
-            margin: 0 auto 24px auto;
+            margin: 0 auto 35px auto;
         }
 
+        /* Bố cục lưới tự động chia cột trên máy tính và xếp dọc trên điện thoại */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr;
@@ -142,6 +139,7 @@
             gap: 25px;
         }
 
+        /* Khối Giới thiệu bản thân (Avatar + Card) */
         .about-wrapper {
             display: flex;
             flex-direction: column;
@@ -160,6 +158,7 @@
             flex-shrink: 0;
         }
 
+        /* Cards */
         .card {
             background: linear-gradient(135deg, #102e3b 0%, #134e32 100%);
             color: #ffffff;
@@ -204,7 +203,7 @@
             background: #000;
         }
 
-        /* CLB THPT Hòn Gai - Phong cách Glass/Accent riêng, khác ảnh mẫu */
+        /* CLB THPT Hòn Gai */
         .club-filter {
             display: flex;
             flex-wrap: wrap;
@@ -231,12 +230,6 @@
             box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
         }
         .club-card {
-            position: relative;
-            overflow: hidden;
-            text-align: left;
-            background: rgba(9, 28, 36, 0.78);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(74, 222, 128, 0.22);
             border-left: 5px solid var(--accent, #4ade80);
         }
         .club-card.hidden {
@@ -244,13 +237,13 @@
         }
         .club-top {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
             margin-bottom: 12px;
         }
         .club-code {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -262,17 +255,14 @@
         .club-card h3 {
             text-align: left;
             margin-bottom: 4px;
-            color: #ffffff;
         }
         .club-role {
             font-size: 13px;
             color: #7dd3fc;
-            margin-bottom: 14px;
         }
         .club-media {
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
             margin-bottom: 14px;
             background: #071929;
         }
@@ -281,17 +271,12 @@
             height: 190px;
             object-fit: cover;
             display: block;
-            margin: 0;
-        }
-        .club-caption {
-            font-size: 13px;
-            color: #cbd5e1;
-            margin-bottom: 14px;
         }
         .club-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-top: 12px;
         }
         .club-tags span {
             font-size: 12px;
@@ -339,6 +324,9 @@
             border-top: 1px solid #0e2a35;
         }
 
+        /* ========================================================
+           TỐI ƯU RIÊNG CHO MÀN HÌNH MÁY TÍNH / TABLET (Từ 768px trở lên)
+           ======================================================== */
         @media (min-width: 768px) {
             .header-content {
                 flex-direction: row;
@@ -422,15 +410,17 @@
         <div class="container">
             <h2 class="section-title">Sở thích của mình</h2>
             <div class="divider"></div>
-            <p class="section-subtitle">Những điều tạo nên màu sắc riêng của mình</p>
+            <p style="color: #94a3b8; margin-bottom: 30px; font-size: 15px;">Những điều tạo nên màu sắc riêng của mình</p>
 
             <div class="grid-2">
+                <!-- Sở thích 1: Đạp xe -->
                 <div class="card media-box">
                     <img src="xe.jpg" alt="Đạp xe" onerror="this.src='https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400'">
                     <h3>Đạp xe đường dài</h3>
                     <p style="text-align: center;">Giúp rèn luyện thể lực, ý chí bền bỉ và cơ hội khám phá những cung đường ven biển Hạ Long tuyệt đẹp.</p>
                 </div>
 
+                <!-- Sở thích 2: Nghe nhạc -->
                 <div class="card media-box">
                     <img src="music.jpg" alt="Nghe nhạc" onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400'">
                     <h3>Âm nhạc</h3>
@@ -470,10 +460,10 @@
         <div class="container">
             <h2 class="section-title">Các CLB trường THPT Hòn Gai</h2>
             <div class="divider"></div>
-            <p class="section-subtitle">Không gian hoạt động ngoại khóa, sáng tạo và thể thao của học sinh Hòn Gai</p>
+            <p style="color: #94a3b8; margin-bottom: 24px; font-size: 15px;">Không gian hoạt động ngoại khóa, sáng tạo và thể thao của học sinh Hòn Gai</p>
 
-            <div class="club-filter" role="tablist" aria-label="Lọc câu lạc bộ">
-                <button class="club-tab active" data-filter="all">Tất cả (4)</button>
+            <div class="club-filter">
+                <button class="club-tab active" data-filter="all">Tất cả</button>
                 <button class="club-tab" data-filter="media">Hòn Gai 360</button>
                 <button class="club-tab" data-filter="badminton">Cầu lông</button>
                 <button class="club-tab" data-filter="basketball">Bóng rổ</button>
@@ -482,53 +472,140 @@
 
             <div class="grid-2">
                 <!-- CLB Hòn Gai 360 -->
-                <article class="card club-card" data-category="media" style="--accent: #4ade80;">
+                <div class="card club-card" data-category="media" style="--accent: #4ade80;">
                     <div class="club-top">
                         <div>
                             <h3>CLB Hòn Gai 360</h3>
-                            <div class="club-role">Nhiếp ảnh · Studio · Sự kiện trường</div>
+                            <div class="club-role">Nhiếp ảnh · Studio · Sự kiện</div>
                         </div>
                         <span class="club-code">Media</span>
                     </div>
                     <div class="club-media">
-                        <img src="clb-360.jpg" alt="Góc studio CLB Hòn Gai 360" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22300%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%230e2a35%22/><stop offset=%22100%25%22 stop-color=%22%2314532d%22/></linearGradient></defs><rect width=%22600%22 height=%22300%22 fill=%22url(%23g)%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234ade80%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22>HON GAI 360 STUDIO</text><text x=%2250%25%22 y=%2262%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23bae6fd%22 font-family=%22sans-serif%22 font-size=%2215%22>Thêm file clb-360.jpg để hiển thị ảnh thật</text></svg>'">
+                        <img src="clb-360.jpg" alt="CLB Hòn Gai 360" onerror="this.style.display='none'">
                     </div>
-                    <p class="club-caption">Ghi lại khoảnh khắc học đường với hệ thống đèn studio, phông xanh và hậu kỳ sáng tạo.</p>
+                    <p>Góc studio của câu lạc bộ với đèn chụp, phông xanh và các hoạt động ghi hình học đường.</p>
                     <div class="club-tags">
                         <span>Chụp ảnh</span>
                         <span>Đèn studio</span>
                         <span>Phông xanh</span>
                     </div>
-                </article>
+                </div>
 
                 <!-- CLB Cầu lông Hòn Gai -->
-                <article class="card club-card" data-category="badminton" style="--accent: #34d399;">
+                <div class="card club-card" data-category="badminton" style="--accent: #34d399;">
                     <div class="club-top">
                         <div>
                             <h3>CLB Cầu lông Hòn Gai</h3>
-                            <div class="club-role">Giao lưu · Giải đấu liên trường</div>
+                            <div class="club-role">Giao lưu · Thi đấu</div>
                         </div>
                         <span class="club-code">Sport</span>
                     </div>
                     <div class="club-media">
-                        <img src="clb-caulong.jpg" alt="CLB Cầu lông Hòn Gai" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22300%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23064e3b%22/><stop offset=%22100%25%22 stop-color=%22%230f766e%22/></linearGradient></defs><rect width=%22600%22 height=%22300%22 fill=%22url(%23g)%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236ee7b7%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22>BADMINTON CLUB HG</text><text x=%2250%25%22 y=%2262%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23bae6fd%22 font-family=%22sans-serif%22 font-size=%2215%22>Thêm file clb-caulong.jpg để hiển thị ảnh thật</text></svg>'">
+                        <img src="clb-caulong.jpg" alt="CLB Cầu lông Hòn Gai" onerror="this.style.display='none'">
                     </div>
-                    <p class="club-caption">Rèn phản xạ, tốc độ và tinh thần đồng đội qua các buổi tập luyện cùng giao lưu Ngô Quyền.</p>
+                    <p>Rèn luyện thể lực, phản xạ và tinh thần đồng đội qua các buổi tập luyện, giao lưu cùng Ngô Quyền.</p>
                     <div class="club-tags">
                         <span>Giao lưu</span>
                         <span>Thi đấu</span>
                         <span>Kỷ niệm</span>
                     </div>
-                </article>
+                </div>
 
                 <!-- CLB Bóng rổ Hòn Gai -->
-                <article class="card club-card" data-category="basketball" style="--accent: #38bdf8;">
+                <div class="card club-card" data-category="basketball" style="--accent: #38bdf8;">
                     <div class="club-top">
                         <div>
                             <h3>CLB Bóng rổ Hòn Gai</h3>
-                            <div class="club-role">Together We Rise · Sân bóng</div>
+                            <div class="club-role">Together We Rise</div>
                         </div>
                         <span class="club-code">Court</span>
                     </div>
                     <div class="club-media">
-                        <img src="clb-bongro.jpg" alt="CLB Bóng rổ Hòn Gai" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22300%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%230c4a6e%22/><stop offset=%22100%25%22 stop-color=%22%23134e32%22/></linearGradient></defs><rect width=%22600%22 height=%22300%22 fill=%22url(%23g)%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anch
+                        <img src="clb-bongro.jpg" alt="CLB Bóng rổ Hòn Gai" onerror="this.style.display='none'">
+                    </div>
+                    <p>Sôi nổi từ các buổi casting đến những trận đấu gắn kết trên sân bóng của trường.</p>
+                    <div class="club-tags">
+                        <span>Casting</span>
+                        <span>Trên sân bóng</span>
+                    </div>
+                </div>
+
+                <!-- CLB Bơi Fishing Club HG -->
+                <div class="card club-card" data-category="swim" style="--accent: #22d3ee;">
+                    <div class="club-top">
+                        <div>
+                            <h3>CLB Bơi Fishing Club HG</h3>
+                            <div class="club-role">Câu lạc bộ bơi</div>
+                        </div>
+                        <span class="club-code">Aqua</span>
+                    </div>
+                    <div class="club-media">
+                        <img src="clb-boi.jpg" alt="CLB Bơi Fishing Club HG" onerror="this.style.display='none'">
+                    </div>
+                    <p>Tham gia các giải bơi tại tỉnh Quảng Ninh và nhiều hoạt động tập thể gắn kết đồng đội.</p>
+                    <div class="club-tags">
+                        <span>Bơi lội</span>
+                        <span>Thi đấu</span>
+                        <span>Đồng đội</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video của mình -->
+    <section id="video">
+        <div class="container">
+            <h2 class="section-title">Video của mình</h2>
+            <div class="divider"></div>
+
+            <div class="card video-card">
+                <video controls>
+                    <source src="vid.mp4" type="video/mp4">
+                </video>
+                <p style="text-align: center; margin-top: 12px; font-size: 15px; color: #7dd3fc;">Khoảnh khắc trải nghiệm cá nhân</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liên kết -->
+    <section id="links">
+        <div class="container">
+            <h2 class="section-title">Liên kết yêu thích</h2>
+            <div class="divider"></div>
+            <p style="color: #94a3b8; margin-bottom: 30px; font-size: 15px;">Một số trang web và cộng đồng mình quan tâm</p>
+
+            <div class="links-container">
+                <a href="https://www.strava.com" target="_blank" class="link-btn">Strava Cycling</a>
+                <a href="https://www.relive.com/view/vZqNKK59LGv" target="_blank" class="link-btn">70km tour</a>
+                <a href="https://www.facebook.com/share/1CvfhH3VXo/" target="_blank" class="link-btn">Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Nguyễn Minh Tài</p>
+        <p style="margin-top: 5px; color: #4ade80;">12A3-THPTHG</p>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.club-tab');
+        const clubCards = document.querySelectorAll('.club-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const filter = tab.dataset.filter;
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                clubCards.forEach(card => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
